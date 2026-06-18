@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Returning to platform…</title></head>
+<body onload="document.forms[0].submit()">
+  <p>Returning your selection to the platform…</p>
+  <!-- Auto-submitted: posts the signed LtiDeepLinkingResponse JWT back. -->
+  <form method="post" action="{{ return_url }}">
+    <input type="hidden" name="JWT" value="{{ jwt }}">
+    <noscript><button type="submit">Continue</button></noscript>
+  </form>
+</body>
+</html>

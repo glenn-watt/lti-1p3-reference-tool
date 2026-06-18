@@ -1,0 +1,32 @@
+services:
+  tool:
+    build: .
+    env_file: .env
+    volumes:
+      - ./keys:/app/keys:ro
+      - ./registrations.json:/app/registrations.json:ro
+    expose:
+      - "5000"
+
+  # Caddy gives you automatic Let's Encrypt TLS with almost no config.
+  # LTI 1.3 requires https for anything the browser touches, so this matters.
+  caddy:
+    image: caddy:2
+    depends_on:
+      - tool
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  # When you move past a single worker/node, share nonce + launch state here
+  # and swap lti/store.py's TTLStore for a Redis-backed implementation.
+  # redis:
+  #   image: redis:7
+
+volumes:
+  caddy_data:
+  caddy_config:

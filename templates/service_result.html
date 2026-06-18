@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ heading }} — Result</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; line-height: 1.5; }
+    .badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.85rem; color: #fff; }
+    .ok { background: #137333; } .fail { background: #b00020; }
+    .detail { margin: 1.25rem 0; padding: 1rem 1.25rem; border-radius: 10px; background: #f7f7f7; white-space: pre-wrap; word-break: break-word; }
+    a { color: #1a73e8; }
+  </style>
+</head>
+<body>
+  <h1>{{ heading }}</h1>
+  {% if result.ok %}
+    <p><span class="badge ok">Success &checkmark;</span></p>
+  {% else %}
+    <p><span class="badge fail">Failed</span></p>
+  {% endif %}
+  <div class="detail">{{ result.detail }}</div>
+  <p><a href="javascript:history.back()">&larr; Back to the launch</a></p>
+</body>
+</html>

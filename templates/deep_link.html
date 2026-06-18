@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Deep Linking — Select Content</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    input[type=text] { width: 100%; padding: 0.5rem; font-size: 1rem; box-sizing: border-box; }
+    button { margin-top: 1rem; padding: 0.6rem 1.2rem; font-size: 1rem; cursor: pointer; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Select content to add</h1>
+  <p>This is a Deep Linking request — choose what to send back to the course.</p>
+  <form method="post" action="/deep-link">
+    <input type="hidden" name="state" value="{{ state }}">
+    <label for="title">Activity title</label>
+    <input type="text" id="title" name="title" value="Reference Activity">
+    <button type="submit">Add to course &rarr;</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,18 @@
+[
+  {
+    "// note": "Copy this to registrations.json and paste in saLTIre's 'Platform Details' values.",
+    "// note2": "In saLTIre (https://saltire.lti.app/platform), sign in with a Google ID to get STATIC endpoints; otherwise they rotate each session and you'll re-paste them.",
+
+    "client_id": "PASTE_FROM_SALTIRE",
+    "issuer": "https://saltire.lti.app/platform",
+
+    "auth_login_url": "PASTE_authorization_endpoint_FROM_SALTIRE",
+    "auth_token_url": "PASTE_token_endpoint_FROM_SALTIRE",
+    "key_set_url": "PASTE_jwks_endpoint_FROM_SALTIRE",
+
+    "deployment_ids": ["PASTE_deployment_id_FROM_SALTIRE"],
+
+    "// token_audience": "Optional. Most platforms use the token endpoint URL as the audience of the client-credentials assertion (the default). D2L/Brightspace uses a fixed audience value it gives you — set it here if so.",
+    "token_audience": null
+  }
+]

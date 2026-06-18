@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LTI Launch — Success</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; line-height: 1.5; }
+    .badge { display: inline-block; background: #137333; color: #fff; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.85rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid #e3e3e3; vertical-align: top; }
+    th { width: 12rem; color: #555; font-weight: 600; }
+    .svc { color: #137333; } .no-svc { color: #999; }
+    pre { background: #f7f7f7; padding: 1rem; border-radius: 8px; overflow: auto; font-size: 0.8rem; }
+    details summary { cursor: pointer; color: #1a73e8; }
+    .actions { margin: 1.5rem 0; padding: 1rem 1.25rem; border: 1px solid #e3e3e3; border-radius: 10px; background: #fafafa; }
+    .actions h2 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+    .actions p { margin: 0 0 0.9rem; color: #555; font-size: 0.9rem; }
+    button { font: inherit; padding: 0.55rem 1rem; margin-right: 0.6rem; border: 0; border-radius: 8px; background: #1a73e8; color: #fff; cursor: pointer; }
+    button:hover { background: #1761c4; }
+  </style>
+</head>
+<body>
+  <p><span class="badge">Launch validated &checkmark;</span></p>
+  <h1>Hello, {{ launch.name }}</h1>
+  <table>
+    <tr><th>Message type</th><td>{{ launch.message_type }}</td></tr>
+    <tr><th>User (sub)</th><td>{{ launch.user_id }}</td></tr>
+    <tr><th>Email</th><td>{{ launch.email or "—" }}</td></tr>
+    <tr><th>Roles</th><td>{{ launch.roles | join(", ") or "—" }}</td></tr>
+    <tr><th>Context</th><td>{{ launch.context.get("title", "—") }} ({{ launch.context.get("id", "") }})</td></tr>
+    <tr><th>Resource link</th><td>{{ launch.resource_link.get("title", "—") }}</td></tr>
+    <tr><th>Deployment ID</th><td>{{ launch.deployment_id }}</td></tr>
+    <tr><th>AGS (grades)</th><td>{% if launch.ags %}<span class="svc">available</span>{% else %}<span class="no-svc">not offered</span>{% endif %}</td></tr>
+    <tr><th>NRPS (roster)</th><td>{% if launch.nrps_url %}<span class="svc">available</span>{% else %}<span class="no-svc">not offered</span>{% endif %}</td></tr>
+  </table>
+
+  {% if launch.ags or launch.nrps_url %}
+  <div class="actions">
+    <h2>Try the live services</h2>
+    <p>These call back into the platform using a signed token — the same mechanism deep linking used.</p>
+    {% if launch.ags %}
+    <form method="post" action="/ags/post-grade" style="display:inline">
+      <input type="hidden" name="launch_id" value="{{ launch_id }}">
+      <button type="submit">Post a test grade (83/100)</button>
+    </form>
+    {% endif %}
+    {% if launch.nrps_url %}
+    <form method="post" action="/nrps/roster" style="display:inline">
+      <input type="hidden" name="launch_id" value="{{ launch_id }}">
+      <button type="submit">Fetch the roster</button>
+    </form>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <details>
+    <summary>Full validated claims (JSON)</summary>
+    <pre>{{ launch.claims | tojson(indent=2) }}</pre>
+  </details>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>One more step…</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 4rem auto; padding: 0 1rem; text-align: center; line-height: 1.5; }
+    button { padding: 0.7rem 1.4rem; font-size: 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Almost there</h1>
+  <p>
+    Your browser blocked a cookie this tool needs to verify the launch securely
+    (common when a tool runs inside an LMS iframe). Click below to continue in a
+    first-party context.
+  </p>
+
+  <!-- The launch payload is preserved and re-POSTed once we have cookie access. -->
+  <form id="relaunch" method="post" action="/launch">
+    <input type="hidden" name="id_token" value="{{ id_token }}">
+    <input type="hidden" name="state" value="{{ state }}">
+    <button type="submit">Continue</button>
+  </form>
+
+  <script>
+    // Preferred path: ask for storage access (Storage Access API), then re-submit.
+    // Falls back to the manual button if unavailable or denied.
+    (async () => {
+      try {
+        if (document.hasStorageAccess && document.requestStorageAccess) {
+          const has = await document.hasStorageAccess();
+          if (!has) await document.requestStorageAccess();
+          document.getElementById("relaunch").submit();
+        }
+      } catch (_) { /* user clicks the button instead */ }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LTI 1.3 Reference Tool</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 46rem; margin: 3rem auto; padding: 0 1rem; color: #1a1a1a; line-height: 1.5; }
+    code { background: #f2f2f2; padding: 0.1rem 0.35rem; border-radius: 4px; }
+    .ok { color: #137333; } .warn { color: #b06000; }
+    ul { padding-left: 1.2rem; }
+  </style>
+</head>
+<body>
+  <h1>LTI 1.3 Reference Tool</h1>
+  <p>A working LTI 1.3 / Advantage tool, implemented from first principles.</p>
+  <p>Mode:
+    {% if dev_mode %}<span class="warn">DEV (relaxed cookie CSRF check)</span>
+    {% else %}<span class="ok">PRODUCTION</span>{% endif %}
+  </p>
+  <h2>Register these URLs with your platform</h2>
+  <ul>
+    <li>OIDC login / initiation: <code>{{ base_url }}/login</code></li>
+    <li>Redirect / target link URI: <code>{{ base_url }}/launch</code></li>
+    <li>Public JWKS: <code>{{ base_url }}/jwks</code></li>
+  </ul>
+  <p><a href="/jwks">View JWKS &rarr;</a></p>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Replace lti.glennwatt.ca with your real hostname (must resolve to the VPS).
+# Caddy will obtain and renew a Let's Encrypt certificate automatically.
+lti.glennwatt.ca {
+    reverse_proxy tool:5000
+}
